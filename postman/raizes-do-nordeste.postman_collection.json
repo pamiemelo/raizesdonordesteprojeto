@@ -1,0 +1,127 @@
+mkdir -p postman
+cat << 'EOF' > postman/raizes-do-nordeste.postman_collection.json
+{
+  "info": {
+    "name": "Raízes do Nordeste - API Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" },
+    { "key": "token", "value": "" },
+    { "key": "unidadeId", "value": "1" },
+    { "key": "produtoId", "value": "1" },
+    { "key": "pedidoId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "01 - Listar produtos (positivo)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}", "disabled": true }],
+        "url": "{{baseUrl}}/produtos/"
+      }
+    },
+    {
+      "name": "02 - Criar unidade (positivo)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Unidade Centro\",\n  \"cidade\": \"Pouso Alegre\"\n}"
+        },
+        "url": "{{baseUrl}}/unidade/"
+      }
+    },
+    {
+      "name": "03 - Criar produto (positivo)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Carne de Sol\",\n  \"preco\": 49.9\n}"
+        },
+        "url": "{{baseUrl}}/produtos/"
+      }
+    },
+    {
+      "name": "04 - Registrar/atualizar estoque (positivo)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"unidade_id\": 1,\n  \"produto_id\": 1,\n  \"quantidade\": 20\n}"
+        },
+        "url": "{{baseUrl}}/estoque/"
+      }
+    },
+    {
+      "name": "05 - Criar pedido válido (positivo)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"unidade_id\": 1,\n  \"itens\": [{ \"produto_id\": 1, \"quantidade\": 2 }]\n}"
+        },
+        "url": "{{baseUrl}}/pedidos/"
+      }
+    },
+    {
+      "name": "06 - Pedido com payload inválido (negativo 422)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{}" },
+        "url": "{{baseUrl}}/pedidos/"
+      }
+    },
+    {
+      "name": "07 - Pedido com estoque insuficiente (negativo 400/409)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"unidade_id\": 1,\n  \"itens\": [{ \"produto_id\": 1, \"quantidade\": 999999 }]\n}"
+        },
+        "url": "{{baseUrl}}/pedidos/"
+      }
+    },
+    {
+      "name": "08 - Pagamento mock de pedido existente (positivo)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pedido_id\": 1,\n  \"metodo\": \"pix\"\n}"
+        },
+        "url": "{{baseUrl}}/pagamentos/"
+      }
+    },
+    {
+      "name": "09 - Pagamento de pedido inexistente (negativo 404)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pedido_id\": 999999,\n  \"metodo\": \"pix\"\n}"
+        },
+        "url": "{{baseUrl}}/pagamentos/"
+      }
+    },
+    {
+      "name": "10 - Acesso sem autenticação / usuário inválido (negativo 401/403)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/usuarios/"
+      }
+    }
+  ]
+}
+EOF
