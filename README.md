@@ -57,3 +57,9 @@ pytest -v
 Cobertura atual em `test_api.py`:
 - Validação de payload inválido em `/pedidos/` (retorno `422`);
 - Tentativa de pagamento para pedido inexistente em `/pagamentos/` (retorno `404`).
+## Links e Configuração Adicional
+
+- **Repositório público:** https://github.com/pamiemelo/raizesdonordesteprojeto
+- **Variáveis de ambiente:** copie `.env.example` para `.env` caso queira sobrescrever parâmetros locais (o projeto roda com SQLite por padrão).
+- **Banco de dados:** o arquivo SQLite é criado automaticamente pelo SQLAlchemy/ORM na inicialização da aplicação, sem necessidade de *seed* manual prévio.
+- **Coleção de API (Postman/Insomnia):** adicione aqui o caminho do arquivo `.json` exportado quando ele estiver pronto e siga a ordem de autenticação, cadastros base, pedidos/estoque e pagamento *mock*.
